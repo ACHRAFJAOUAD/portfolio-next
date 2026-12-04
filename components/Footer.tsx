@@ -1,17 +1,20 @@
-import { portfolioData } from "@/data";
+import { getTranslations } from "next-intl/server";
+import { profile } from "@/data";
 
-export default function Footer() {
+export default async function Footer() {
+  const t = await getTranslations("footer");
+
   return (
     <footer className="sticky bottom-0 z-40 flex w-full shrink-0 items-center justify-between bg-[#007acc] px-4 py-2 font-mono text-xs text-white">
       <div className="flex items-center gap-3">
-        <span>⎇ main</span>
-        <span className="hidden sm:inline">✓ 0 errors</span>
+        <span>{t("branch")}</span>
+        <span className="hidden sm:inline">{t("noErrors")}</span>
       </div>
-      <span className="hidden md:inline">© {new Date().getFullYear()} {portfolioData.name} — All rights reserved</span>
+      <span className="hidden md:inline">© {new Date().getFullYear()} {profile.name} — {t("rights")}</span>
       <div className="flex items-center gap-3">
-        <a href={portfolioData.linkedin} target="_blank" rel="noopener noreferrer" className="hover:underline">LinkedIn</a>
-        <a href={portfolioData.github} target="_blank" rel="noopener noreferrer" className="hover:underline">GitHub</a>
-        <span className="hidden sm:inline">UTF-8</span>
+        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="hover:underline">LinkedIn</a>
+        <a href={profile.github} target="_blank" rel="noopener noreferrer" className="hover:underline">GitHub</a>
+        <span className="hidden sm:inline">{t("encoding")}</span>
       </div>
     </footer>
   );

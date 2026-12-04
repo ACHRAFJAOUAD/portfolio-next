@@ -1,13 +1,20 @@
 "use client";
 
-import { portfolioData } from "@/data";
 import { useState, useRef, useEffect } from "react";
+import { useTranslations } from "next-intl";
+import type { Project, ProjectCategory } from "@/data";
 
-const categories = ["Web Apps", "Mobile Apps", "Websites", "Automation & AI"];
+const categories: ProjectCategory[] = ["Web Apps", "Mobile Apps", "Websites", "Automation & AI"];
 
-type Project = (typeof portfolioData.projects)[number];
+const categoryKey: Record<ProjectCategory, string> = {
+  "Web Apps": "webApps",
+  "Mobile Apps": "mobileApps",
+  Websites: "websites",
+  "Automation & AI": "automationAi",
+};
 
 function ProjectLinks({ project }: { project: Project }) {
+  const t = useTranslations("projects");
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -15,36 +22,39 @@ function ProjectLinks({ project }: { project: Project }) {
     function handleClick(e: MouseEvent) {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
     }
+    function handleKey(e: KeyboardEvent) {
+      if (e.key === "Escape") setOpen(false);
+    }
     document.addEventListener("mousedown", handleClick);
-    return () => document.removeEventListener("mousedown", handleClick);
+    document.addEventListener("keydown", handleKey);
+    return () => {
+      document.removeEventListener("mousedown", handleClick);
+      document.removeEventListener("keydown", handleKey);
+    };
   }, []);
 
-  const p = project as Project & {
-    links?: { label: string; url: string }[];
-    link?: string;
-  };
-
-  if (p.github) {
+  if (project.github) {
     return (
-      <a href={p.github} target="_blank" rel="noopener noreferrer"
+      <a href={project.github} target="_blank" rel="noopener noreferrer" dir="ltr"
         className="font-mono text-xs text-[#ce9178] hover:text-white transition-colors">
-        → viewOnGithub()
+        {t("viewGithub")}
       </a>
     );
   }
 
-  if (p.links && p.links.length > 0) {
+  if (project.links && project.links.length > 0) {
     return (
       <div ref={ref} className="relative">
         <button
           onClick={() => setOpen((v) => !v)}
+          dir="ltr"
           className="font-mono text-xs text-[#ce9178] hover:text-white transition-colors flex items-center gap-1"
         >
-          → viewLiveSite() {open ? "▲" : "▼"}
+          {t("viewLive")} {open ? "▲" : "▼"}
         </button>
         {open && (
-          <div className="absolute bottom-full mb-1 left-0 bg-[#1e1e1e] border border-[#3c3c3c] rounded shadow-lg z-10 min-w-max">
-            {p.links.map((l) => (
+          <div className="absolute bottom-full mb-1 start-0 bg-[#1e1e1e] border border-[#3c3c3c] rounded shadow-lg z-10 min-w-max">
+            {project.links.map((l) => (
               <a
                 key={l.url}
                 href={l.url}
@@ -61,11 +71,11 @@ function ProjectLinks({ project }: { project: Project }) {
     );
   }
 
-  if (p.link) {
+  if (project.link) {
     return (
-      <a href={p.link} target="_blank" rel="noopener noreferrer"
+      <a href={project.link} target="_blank" rel="noopener noreferrer" dir="ltr"
         className="font-mono text-xs text-[#ce9178] hover:text-white transition-colors">
-        → viewLiveSite()
+        {t("viewLive")}
       </a>
     );
   }
@@ -73,18 +83,19 @@ function ProjectLinks({ project }: { project: Project }) {
   return null;
 }
 
-export default function Projects() {
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+export default function Projects({ projects }: { projects: Project[] }) {
+  const t = useTranslations("projects");
+  const [selectedCategory, setSelectedCategory] = useState<ProjectCategory | null>(null);
 
   const filteredProjects = selectedCategory
-    ? portfolioData.projects.filter((p) => p.category === selectedCategory)
+    ? projects.filter((p) => p.category === selectedCategory)
     : [];
 
   return (
     <section id="projects" className="py-12 px-4 sm:px-8 md:px-12 lg:px-16 bg-[#1e1e1e]">
       <div className="max-w-6xl mx-auto">
-        <p className="font-mono text-[#6a9955] text-sm mb-1">// recent work</p>
-        <h2 className="font-mono text-2xl font-bold text-white mb-10">
+        <p className="font-mono text-[#6a9955] text-sm mb-1">{t("recentWork")}</p>
+        <h2 dir="ltr" className="font-mono text-2xl font-bold text-white mb-10">
           <span className="text-[#569cd6]">function</span>{" "}
           <span className="text-[#dcdcaa]">getProjects</span>
           <span className="text-white">() {"{"}</span>
@@ -99,10 +110,10 @@ export default function Projects() {
                 className="bg-[#252526] border border-[#3c3c3c] rounded-lg p-8 cursor-pointer hover:border-[#569cd6] transition-colors flex flex-col items-center justify-center text-center group"
               >
                 <div className="font-mono text-[#4ec9b0] text-xl font-bold mb-2 group-hover:text-[#569cd6] transition-colors">
-                  {category}
+                  {t(`categories.${categoryKey[category]}`)}
                 </div>
                 <p className="font-mono text-xs text-[#6a9955]">
-                  {`// view ${category.toLowerCase()} projects`}
+                  {t("viewCategory", { category: t(`categories.${categoryKey[category]}`).toLowerCase() })}
                 </p>
               </div>
             ))}
@@ -111,9 +122,10 @@ export default function Projects() {
           <div>
             <button
               onClick={() => setSelectedCategory(null)}
+              dir="ltr"
               className="font-mono text-sm text-[#ce9178] hover:text-white transition-colors mb-6 flex items-center"
             >
-              ← return toCategories()
+              {t("returnToCategories")}
             </button>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
               {filteredProjects.map((project, i) => (
@@ -127,12 +139,12 @@ export default function Projects() {
                   <h3 className="font-mono text-[#4ec9b0] font-bold mb-2">{project.title}</h3>
                   <p className="font-mono text-xs text-[#6a9955] mb-4 flex-1">{`// ${project.description}`}</p>
                   <div className="flex flex-wrap gap-1 mb-4">
-                    {project.tech.map((t) => (
+                    {project.tech.map((tech) => (
                       <span
-                        key={t}
+                        key={tech}
                         className="font-mono text-xs px-2 py-0.5 bg-[#1e1e1e] text-[#569cd6] border border-[#3c3c3c] rounded"
                       >
-                        {t}
+                        {tech}
                       </span>
                     ))}
                   </div>
@@ -140,15 +152,13 @@ export default function Projects() {
                 </div>
               ))}
               {filteredProjects.length === 0 && (
-                <p className="font-mono text-[#858585] text-sm">
-                  // No projects found in this category.
-                </p>
+                <p className="font-mono text-[#858585] text-sm">{t("noProjects")}</p>
               )}
             </div>
           </div>
         )}
 
-        <p className="font-mono text-white mt-8">{"}"}</p>
+        <p dir="ltr" className="font-mono text-2xl font-bold text-white mt-8 text-center">{"}"}</p>
       </div>
     </section>
   );

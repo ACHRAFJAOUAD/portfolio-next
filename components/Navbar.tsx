@@ -1,18 +1,20 @@
 "use client";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { Link, usePathname } from "@/i18n/navigation";
+import LanguageSwitcher from "./LanguageSwitcher";
 
-const links = [
-  { label: "home.ts", href: "/" },
-  { label: "about.ts", href: "/about" },
-  { label: "skills.ts", href: "/skills" },
-  { label: "projects.ts", href: "/projects" },
-  { label: "contact.ts", href: "/contact" },
-];
+const navItems = [
+  { key: "home", href: "/" },
+  { key: "about", href: "/about" },
+  { key: "skills", href: "/skills" },
+  { key: "projects", href: "/projects" },
+  { key: "contact", href: "/contact" },
+] as const;
 
 export default function Navbar() {
+  const t = useTranslations("nav");
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -24,28 +26,32 @@ export default function Navbar() {
             &gt;_ jawad.achraf
           </Link>
 
-          <div className="hidden md:flex items-center gap-4">
-            {links.map((l) => (
-              <Link
-                key={l.label}
-                href={l.href}
-                className={`px-4 py-1 font-mono text-xs border-t-2 transition-colors whitespace-nowrap ${
-                  pathname === l.href
-                    ? "border-[#569cd6] bg-[#252526] text-white"
-                    : "border-transparent text-[#858585] hover:text-[#cccccc] hover:bg-[#2a2d2e]"
-                }`}
-              >
-                {l.label}
-              </Link>
-            ))}
-          </div>
+          <div className="flex items-center gap-2">
+            <div className="hidden md:flex items-center gap-4">
+              {navItems.map((l) => (
+                <Link
+                  key={l.key}
+                  href={l.href}
+                  className={`px-4 py-1 font-mono text-xs border-t-2 transition-colors whitespace-nowrap ${
+                    pathname === l.href
+                      ? "border-[#569cd6] bg-[#252526] text-white"
+                      : "border-transparent text-[#858585] hover:text-[#cccccc] hover:bg-[#2a2d2e]"
+                  }`}
+                >
+                  {t(l.key)}
+                </Link>
+              ))}
+            </div>
 
-          <button
-            className="md:hidden text-[#858585] hover:text-white p-2"
-            onClick={() => setOpen(true)}
-          >
-            <Menu size={20} />
-          </button>
+            <LanguageSwitcher />
+
+            <button
+              className="md:hidden text-[#858585] hover:text-white p-2"
+              onClick={() => setOpen(true)}
+            >
+              <Menu size={20} />
+            </button>
+          </div>
         </div>
       </nav>
 
@@ -59,24 +65,27 @@ export default function Navbar() {
           <Link href="/" className="text-[#569cd6] font-mono text-sm font-bold" onClick={() => setOpen(false)}>
             &gt;_ jawad.achraf
           </Link>
-          <button className="text-[#858585] hover:text-white p-2" onClick={() => setOpen(false)}>
-            <X size={20} />
-          </button>
+          <div className="flex items-center gap-2">
+            <LanguageSwitcher />
+            <button className="text-[#858585] hover:text-white p-2" onClick={() => setOpen(false)}>
+              <X size={20} />
+            </button>
+          </div>
         </div>
 
         <div className="flex flex-col flex-1 px-6 py-8 gap-2">
-          {links.map((l, i) => (
+          {navItems.map((l, i) => (
             <Link
-              key={l.label}
+              key={l.key}
               href={l.href}
               onClick={() => setOpen(false)}
               style={{ transitionDelay: open ? `${i * 60}ms` : "0ms" }}
               className={`font-mono text-lg py-4 border-b border-[#3c3c3c] transition-all duration-300 ${
-                open ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-4"
+                open ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-4 rtl:translate-x-4"
               } ${pathname === l.href ? "text-white" : "text-[#858585] hover:text-white"}`}
             >
-              {pathname === l.href && <span className="text-[#569cd6] mr-2">→</span>}
-              {l.label}
+              {pathname === l.href && <span className="text-[#569cd6] me-2">→</span>}
+              {t(l.key)}
             </Link>
           ))}
         </div>

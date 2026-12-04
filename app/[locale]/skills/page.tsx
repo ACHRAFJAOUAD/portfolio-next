@@ -1,0 +1,17 @@
+import { setRequestLocale } from "next-intl/server";
+import Skills from "@/components/Skills";
+import { getContent } from "@/data";
+
+export default async function SkillsPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  return (
+    <div className="flex items-center justify-center min-h-full">
+      <Skills content={getContent(locale)} />
+    </div>
+  );
+}

@@ -1,0 +1,82 @@
+{
+  "brand": {
+    "name": "Jawad Achraf"
+  },
+  "meta": {
+    "title": "جواد أشرف — مطوّر برمجيات",
+    "description": "بورتفوليو جواد أشرف، مطوّر برمجيات"
+  },
+  "nav": {
+    "home": "الرئيسية.ts",
+    "about": "حولي.ts",
+    "skills": "المهارات.ts",
+    "projects": "المشاريع.ts",
+    "contact": "تواصل.ts"
+  },
+  "language": {
+    "menuLabel": "اللغة",
+    "en": "English",
+    "fr": "Français",
+    "ar": "العربية"
+  },
+  "hero": {
+    "greeting": "// أهلاً بالعالم!",
+    "role": "مطوّر برمجيات",
+    "location": "الدار البيضاء، المغرب",
+    "education": "EST — تطوير الويب وتطبيقات الجوال",
+    "getInTouch": "تواصل معي()",
+    "viewGithub": "عرض GitHub()",
+    "file": "profile.json"
+  },
+  "about": {
+    "whoami": "// من أنا؟",
+    "experience": "// الخبرة",
+    "education": "// التعليم",
+    "certifications": "// الشهادات",
+    "downloadResume": "// تحميل السيرة الذاتية",
+    "resumeEn": "📄 السيرة الذاتية بالإنجليزية",
+    "resumeFr": "📄 السيرة الذاتية بالفرنسية"
+  },
+  "skills": {
+    "expertise": "// خبراتي"
+  },
+  "projects": {
+    "recentWork": "// أعمال حديثة",
+    "returnToCategories": "← العودة إلى الفئات()",
+    "viewLive": "→ عرض الموقع()",
+    "viewGithub": "→ عرض على GitHub()",
+    "noProjects": "// لا توجد مشاريع في هذه الفئة.",
+    "viewCategory": "// عرض مشاريع {category}",
+    "categories": {
+      "webApps": "تطبيقات الويب",
+      "mobileApps": "تطبيقات الهواتف",
+      "websites": "المواقع الإلكترونية",
+      "automationAi": "التنفيذ التلقائي والذكاء الاصطناعي"
+    }
+  },
+  "contact": {
+    "letsConnect": "// لنتواصل",
+    "name": "الاسم",
+    "email": "البريد الإلكتروني",
+    "message": "الرسالة",
+    "namePlaceholder": "اسمك",
+    "emailPlaceholder": "your@email.com",
+    "messagePlaceholder": "اكتب رسالتك...",
+    "replyNote": "// عادةً أرد خلال يوم أو يومَي عمل.",
+    "submit": "إرسال()",
+    "success": "// تم إرسال الرسالة بنجاح!",
+    "successDesc": "\"شكراً! سأرد عليك قريباً.\"",
+    "errors": {
+      "nameRequired": "// الاسم مطلوب",
+      "emailRequired": "// البريد الإلكتروني مطلوب",
+      "emailInvalid": "// عنوان بريد إلكتروني غير صالح",
+      "messageRequired": "// الرسالة مطلوبة"
+    }
+  },
+  "footer": {
+    "branch": "⎇ main",
+    "noErrors": "✓ 0 أخطاء",
+    "rights": "جميع الحقوق محفوظة",
+    "encoding": "UTF-8"
+  }
+}
