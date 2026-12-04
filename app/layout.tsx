@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={mono.variable}>
+    <html lang="en" className={mono.variable} data-scroll-behavior="smooth">
       <body className="bg-[#1e1e1e] text-white antialiased flex flex-col h-screen">
         <Navbar />
         <main className="flex-1 overflow-y-auto">
