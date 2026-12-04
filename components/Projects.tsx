@@ -83,9 +83,34 @@ function ProjectLinks({ project }: { project: Project }) {
   return null;
 }
 
-export default function Projects({ projects }: { projects: Project[] }) {
+export default function Projects({
+  projects,
+  initialCategory,
+}: {
+  projects: Project[];
+  initialCategory?: string;
+}) {
   const t = useTranslations("projects");
-  const [selectedCategory, setSelectedCategory] = useState<ProjectCategory | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<ProjectCategory | null>(
+    categories.find((c) => categoryKey[c] === initialCategory) ?? null
+  );
+
+  useEffect(() => {
+    const onPopState = () => {
+      const param = new URLSearchParams(window.location.search).get("category");
+      setSelectedCategory(categories.find((c) => categoryKey[c] === param) ?? null);
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  const selectCategory = (category: ProjectCategory | null) => {
+    const url = new URL(window.location.href);
+    if (category) url.searchParams.set("category", categoryKey[category]);
+    else url.searchParams.delete("category");
+    window.history.pushState(null, "", url.pathname + url.search);
+    setSelectedCategory(category);
+  };
 
   const filteredProjects = selectedCategory
     ? projects.filter((p) => p.category === selectedCategory)
@@ -104,9 +129,10 @@ export default function Projects({ projects }: { projects: Project[] }) {
         {!selectedCategory ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {categories.map((category) => (
-              <div
+              <button
+                type="button"
                 key={category}
-                onClick={() => setSelectedCategory(category)}
+                onClick={() => selectCategory(category)}
                 className="bg-[#252526] border border-[#3c3c3c] rounded-lg p-8 cursor-pointer hover:border-[#569cd6] transition-colors flex flex-col items-center justify-center text-center group"
               >
                 <div className="font-mono text-[#4ec9b0] text-xl font-bold mb-2 group-hover:text-[#569cd6] transition-colors">
@@ -115,13 +141,13 @@ export default function Projects({ projects }: { projects: Project[] }) {
                 <p className="font-mono text-xs text-[#6a9955]">
                   {t("viewCategory", { category: t(`categories.${categoryKey[category]}`).toLowerCase() })}
                 </p>
-              </div>
+              </button>
             ))}
           </div>
         ) : (
           <div>
             <button
-              onClick={() => setSelectedCategory(null)}
+              onClick={() => selectCategory(null)}
               dir="ltr"
               className="font-mono text-sm text-[#ce9178] hover:text-white transition-colors mb-6 flex items-center"
             >

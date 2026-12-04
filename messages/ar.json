@@ -11,7 +11,9 @@
     "about": "حولي.ts",
     "skills": "المهارات.ts",
     "projects": "المشاريع.ts",
-    "contact": "تواصل.ts"
+    "contact": "تواصل.ts",
+    "openMenu": "فتح القائمة",
+    "closeMenu": "إغلاق القائمة"
   },
   "language": {
     "menuLabel": "اللغة",
@@ -64,13 +66,16 @@
     "messagePlaceholder": "اكتب رسالتك...",
     "replyNote": "// عادةً أرد خلال يوم أو يومَي عمل.",
     "submit": "إرسال()",
+    "sending": "جارٍ الإرسال()",
+    "dismiss": "إغلاق",
     "success": "// تم إرسال الرسالة بنجاح!",
     "successDesc": "\"شكراً! سأرد عليك قريباً.\"",
     "errors": {
       "nameRequired": "// الاسم مطلوب",
       "emailRequired": "// البريد الإلكتروني مطلوب",
       "emailInvalid": "// عنوان بريد إلكتروني غير صالح",
-      "messageRequired": "// الرسالة مطلوبة"
+      "messageRequired": "// الرسالة مطلوبة",
+      "sendFailed": "// حدث خطأ ما. يرجى المحاولة مرة أخرى."
     }
   },
   "footer": {
@@ -78,5 +83,10 @@
     "noErrors": "✓ 0 أخطاء",
     "rights": "جميع الحقوق محفوظة",
     "encoding": "UTF-8"
+  },
+  "notFound": {
+    "title": "// 404 — الصفحة غير موجودة",
+    "description": "// الصفحة التي تبحث عنها غير موجودة.",
+    "backHome": "← العودة إلى الرئيسية()"
   }
 }

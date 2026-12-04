@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -8,7 +8,12 @@ import { routing } from "@/i18n/routing";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains-mono" });
+const arabic = IBM_Plex_Sans_Arabic({
+  subsets: ["arabic"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-arabic",
+});
 
 export async function generateMetadata({
   params,
@@ -42,8 +47,8 @@ export default async function LocaleLayout({
   const dir = locale === "ar" ? "rtl" : "ltr";
 
   return (
-    <html lang={locale} dir={dir} className={mono.variable} data-scroll-behavior="smooth">
-      <body className="bg-[#1e1e1e] text-white antialiased flex flex-col h-screen">
+    <html lang={locale} dir={dir} className={`${mono.variable} ${arabic.variable}`} data-scroll-behavior="smooth">
+      <body className="bg-[#1e1e1e] text-white antialiased flex flex-col h-dvh">
         <NextIntlClientProvider messages={messages}>
           <Navbar />
           <main className="flex-1 overflow-y-auto">{children}</main>

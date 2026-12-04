@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -17,6 +17,20 @@ export default function Navbar() {
   const t = useTranslations("nav");
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [open]);
 
   return (
     <>
@@ -48,6 +62,8 @@ export default function Navbar() {
             <button
               className="md:hidden text-[#858585] hover:text-white p-2"
               onClick={() => setOpen(true)}
+              aria-label={t("openMenu")}
+              aria-expanded={open}
             >
               <Menu size={20} />
             </button>
@@ -57,8 +73,9 @@ export default function Navbar() {
 
       {/* Fullscreen overlay */}
       <div
+        aria-hidden={!open}
         className={`fixed inset-0 z-[100] bg-[#1e1e1e] flex flex-col transition-all duration-300 md:hidden ${
-          open ? "opacity-100 pointer-events-auto translate-y-0" : "opacity-0 pointer-events-none -translate-y-4"
+          open ? "visible opacity-100 pointer-events-auto translate-y-0" : "invisible opacity-0 pointer-events-none -translate-y-4"
         }`}
       >
         <div className="flex items-center justify-between px-4 h-12 border-b border-[#3c3c3c]">
@@ -67,7 +84,11 @@ export default function Navbar() {
           </Link>
           <div className="flex items-center gap-2">
             <LanguageSwitcher />
-            <button className="text-[#858585] hover:text-white p-2" onClick={() => setOpen(false)}>
+            <button
+              className="text-[#858585] hover:text-white p-2"
+              onClick={() => setOpen(false)}
+              aria-label={t("closeMenu")}
+            >
               <X size={20} />
             </button>
           </div>

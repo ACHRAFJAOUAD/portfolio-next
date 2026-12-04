@@ -11,7 +11,9 @@
     "about": "about.ts",
     "skills": "skills.ts",
     "projects": "projects.ts",
-    "contact": "contact.ts"
+    "contact": "contact.ts",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "language": {
     "menuLabel": "Language",
@@ -64,13 +66,16 @@
     "messagePlaceholder": "Type your message...",
     "replyNote": "// I usually reply within 1–2 business days.",
     "submit": "submit()",
+    "sending": "sending()",
+    "dismiss": "Dismiss",
     "success": "// message sent successfully!",
     "successDesc": "\"Thanks! I'll get back to you soon.\"",
     "errors": {
       "nameRequired": "// name is required",
       "emailRequired": "// email is required",
       "emailInvalid": "// invalid email address",
-      "messageRequired": "// message is required"
+      "messageRequired": "// message is required",
+      "sendFailed": "// Something went wrong. Please try again."
     }
   },
   "footer": {
@@ -78,5 +83,10 @@
     "noErrors": "✓ 0 errors",
     "rights": "All rights reserved",
     "encoding": "UTF-8"
+  },
+  "notFound": {
+    "title": "// 404 — page not found",
+    "description": "// The page you're looking for doesn't exist.",
+    "backHome": "← returnHome()"
   }
 }
