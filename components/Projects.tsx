@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useLayoutEffect } from "react";
+import { createPortal } from "react-dom";
 import { useTranslations } from "next-intl";
 import type { Project, ProjectCategory } from "@/data";
 
@@ -16,22 +17,49 @@ const categoryKey: Record<ProjectCategory, string> = {
 function ProjectLinks({ project }: { project: Project }) {
   const t = useTranslations("projects");
   const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
+  const [pos, setPos] = useState<{ top: number; left: number } | null>(null);
+  const btnRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    function handleClick(e: MouseEvent) {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+  const links = project.links ?? [];
+
+  useLayoutEffect(() => {
+    if (!open) return;
+
+    const place = () => {
+      const btn = btnRef.current;
+      if (!btn) return;
+      const r = btn.getBoundingClientRect();
+      const menuW = menuRef.current?.offsetWidth ?? 0;
+      const menuH = menuRef.current?.offsetHeight ?? 0;
+      const gap = 6;
+      const openUp = r.top - menuH - gap >= 0;
+      const top = openUp ? r.top - menuH - gap : r.bottom + gap;
+      const left = Math.max(12, Math.min(r.left, window.innerWidth - menuW - 12));
+      setPos({ top, left });
+    };
+
+    place();
+
+    function onDocClick(e: MouseEvent) {
+      const target = e.target as Node;
+      if (!menuRef.current?.contains(target) && !btnRef.current?.contains(target)) setOpen(false);
     }
-    function handleKey(e: KeyboardEvent) {
+    function onKey(e: KeyboardEvent) {
       if (e.key === "Escape") setOpen(false);
     }
-    document.addEventListener("mousedown", handleClick);
-    document.addEventListener("keydown", handleKey);
+
+    document.addEventListener("mousedown", onDocClick);
+    document.addEventListener("keydown", onKey);
+    window.addEventListener("scroll", place, true);
+    window.addEventListener("resize", place);
     return () => {
-      document.removeEventListener("mousedown", handleClick);
-      document.removeEventListener("keydown", handleKey);
+      document.removeEventListener("mousedown", onDocClick);
+      document.removeEventListener("keydown", onKey);
+      window.removeEventListener("scroll", place, true);
+      window.removeEventListener("resize", place);
     };
-  }, []);
+  }, [open]);
 
   if (project.github) {
     return (
@@ -42,32 +70,50 @@ function ProjectLinks({ project }: { project: Project }) {
     );
   }
 
-  if (project.links && project.links.length > 0) {
+  if (links.length > 0) {
     return (
-      <div ref={ref} className="relative">
+      <>
         <button
+          ref={btnRef}
+          type="button"
           onClick={() => setOpen((v) => !v)}
           dir="ltr"
-          className="font-mono text-xs text-[#ce9178] hover:text-white transition-colors flex items-center gap-1"
+          aria-haspopup="menu"
+          aria-expanded={open}
+          className="font-mono text-xs text-[#ce9178] hover:text-white transition-colors flex items-center gap-1 cursor-pointer self-start"
         >
           {t("viewLive")} {open ? "▲" : "▼"}
         </button>
-        {open && (
-          <div className="absolute bottom-full mb-1 start-0 bg-[#1e1e1e] border border-[#3c3c3c] rounded shadow-lg z-10 min-w-max">
-            {project.links.map((l) => (
-              <a
-                key={l.url}
-                href={l.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block font-mono text-xs px-3 py-2 text-[#858585] hover:text-white hover:bg-[#252526] transition-colors border-b border-[#3c3c3c] last:border-0"
-              >
-                {l.label}
-              </a>
-            ))}
-          </div>
-        )}
-      </div>
+        {open &&
+          createPortal(
+            <div
+              ref={menuRef}
+              role="menu"
+              dir="ltr"
+              style={{
+                position: "fixed",
+                top: pos?.top ?? 0,
+                left: pos?.left ?? 0,
+                visibility: pos ? "visible" : "hidden",
+              }}
+              className="z-[90] min-w-max rounded border border-[#3c3c3c] bg-[#1e1e1e] shadow-lg"
+            >
+              {links.map((l) => (
+                <a
+                  key={l.url}
+                  href={l.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  role="menuitem"
+                  className="block font-mono text-xs px-3 py-2 text-[#858585] hover:text-white hover:bg-[#252526] transition-colors border-b border-[#3c3c3c] last:border-0"
+                >
+                  {l.label}
+                </a>
+              ))}
+            </div>,
+            document.body
+          )}
+      </>
     );
   }
 

@@ -21,7 +21,7 @@ export default async function Hero({ content }: { content: PortfolioContent }) {
   );
 
   return (
-    <section id="hero" className="min-h-screen flex items-center bg-[#1e1e1e] px-4 py-12 sm:px-8 md:px-12 lg:px-16">
+    <section id="hero" className="min-h-full flex items-center bg-[#1e1e1e] px-4 py-12 sm:px-8 md:px-12 lg:px-16">
       <div className="w-full max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
         <div>
           <p className="font-mono text-[#6a9955] text-sm mb-2">{t("greeting")}</p>
