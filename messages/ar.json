@@ -10,6 +10,7 @@
     "home": "الرئيسية.ts",
     "about": "حولي.ts",
     "skills": "المهارات.ts",
+    "services": "الخدمات.ts",
     "projects": "المشاريع.ts",
     "contact": "تواصل.ts",
     "openMenu": "فتح القائمة",
@@ -28,7 +29,10 @@
     "education": "EST — تطوير الويب وتطبيقات الجوال",
     "getInTouch": "تواصل معي()",
     "viewGithub": "عرض GitHub()",
-    "file": "profile.json"
+    "file": "profile.json",
+    "githubAria": "GitHub",
+    "linkedinAria": "LinkedIn",
+    "emailAria": "البريد الإلكتروني"
   },
   "about": {
     "whoami": "// من أنا؟",
@@ -41,6 +45,60 @@
   },
   "skills": {
     "expertise": "// خبراتي"
+  },
+  "stats": {
+    "label": "// بالأرقام",
+    "projects": "مشروعاً",
+    "years": "سنوات خبرة",
+    "technologies": "تقنية",
+    "languages": "لغات"
+  },
+  "services": {
+    "label": "// ما أقدمه",
+    "items": {
+      "webApps": {
+        "title": "تطبيقات الويب",
+        "desc": "تطبيقات ويب كاملة بأدوات React و Next.js و Node.js و PostgreSQL — قابلة للتطوير وسريعة وسهلة الصيانة."
+      },
+      "mobileApps": {
+        "title": "تطبيقات الجوال",
+        "desc": "تطبيقات جوال متعددة المنصات باستخدام Flutter و Supabase، من الفكرة إلى المتاجر."
+      },
+      "websites": {
+        "title": "المواقع والتجارة الإلكترونية",
+        "desc": "مواقع WordPress و WooCommerce مخصصة بتصميم أنيق وتحسين محركات البحث وسرعة في التحميل."
+      },
+      "automationAi": {
+        "title": "التنفيذ التلقائي والذكاء الاصطناعي",
+        "desc": "أتمتة سير العمل باستخدام n8n ووكلاء الذكاء الاصطناعي وتكاملات الواجهات لتقليل العمل اليدوي."
+      }
+    }
+  },
+  "explore": {
+    "label": "// استكشف",
+    "open": "← فتح()",
+    "items": {
+      "about": {
+        "title": "حولي.ts",
+        "desc": "من أنا، وخبرتي، وتعليمي، وشهاداتي."
+      },
+      "skills": {
+        "title": "المهارات.ts",
+        "desc": "اللغات وأطر العمل والأدوات التي أستخدمها."
+      },
+      "services": {
+        "title": "الخدمات.ts",
+        "desc": "ما أقدّمه — تطبيقات ويب وجوال ومواقع وتنفيذ تلقائي."
+      },
+      "projects": {
+        "title": "المشاريع.ts",
+        "desc": "مختارات من أعمالي في الويب والجوال والذكاء الاصطناعي."
+      },
+      "contact": {
+        "title": "تواصل.ts",
+        "desc": "لنتحدث عن مشروعك القادم."
+      }
+    }
   },
   "projects": {
     "recentWork": "// أعمال حديثة",
@@ -70,6 +128,10 @@
     "dismiss": "إغلاق",
     "success": "// تم إرسال الرسالة بنجاح!",
     "successDesc": "\"شكراً! سأرد عليك قريباً.\"",
+    "directContact": "// أو تواصل معي مباشرة",
+    "emailLabel": "البريد الإلكتروني",
+    "linkedinLabel": "LinkedIn",
+    "githubLabel": "GitHub",
     "errors": {
       "nameRequired": "// الاسم مطلوب",
       "emailRequired": "// البريد الإلكتروني مطلوب",

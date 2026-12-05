@@ -45,6 +45,12 @@ export interface Project {
   link?: string;
   links?: ProjectLink[];
   category: ProjectCategory;
+  /**
+   * Optional thumbnail filename inside /public/projects/.
+   * When omitted, the card tries /projects/<id>.png automatically.
+   * No placeholder is rendered when the file is missing.
+   */
+  image?: string;
 }
 
 export interface PortfolioContent {

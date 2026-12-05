@@ -77,7 +77,7 @@ export default async function LocaleLayout({
       <body className="bg-[#1e1e1e] text-white antialiased flex flex-col h-dvh">
         <NextIntlClientProvider messages={messages}>
           <Navbar />
-          <main className="flex-1 overflow-y-auto">{children}</main>
+          <main className="flex-1 overflow-y-auto scroll-smooth scroll-pt-12">{children}</main>
           <Footer />
         </NextIntlClientProvider>
       </body>

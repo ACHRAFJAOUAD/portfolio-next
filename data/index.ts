@@ -5,7 +5,7 @@ import ar from "./ar";
 
 export const profile: Profile = {
   name: "Jawad Achraf",
-  email: "jawad.achraf@email.com",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "jawad.achraf@email.com",
   github: "https://github.com/ACHRAFJAOUAD",
   linkedin: "https://www.linkedin.com/in/jawad-achraf-77b955271",
 };

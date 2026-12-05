@@ -10,6 +10,7 @@
     "home": "home.ts",
     "about": "about.ts",
     "skills": "skills.ts",
+    "services": "services.ts",
     "projects": "projects.ts",
     "contact": "contact.ts",
     "openMenu": "Open menu",
@@ -28,7 +29,10 @@
     "education": "EST — Web & Mobile Dev",
     "getInTouch": "getInTouch()",
     "viewGithub": "viewGithub()",
-    "file": "profile.json"
+    "file": "profile.json",
+    "githubAria": "GitHub",
+    "linkedinAria": "LinkedIn",
+    "emailAria": "Email"
   },
   "about": {
     "whoami": "// who am i?",
@@ -41,6 +45,60 @@
   },
   "skills": {
     "expertise": "// my expertise"
+  },
+  "stats": {
+    "label": "// by the numbers",
+    "projects": "Projects",
+    "years": "Years Experience",
+    "technologies": "Technologies",
+    "languages": "Languages"
+  },
+  "services": {
+    "label": "// what i do",
+    "items": {
+      "webApps": {
+        "title": "Web Applications",
+        "desc": "Full-stack web apps with React / Next.js, Node.js and PostgreSQL — scalable, performant and maintainable."
+      },
+      "mobileApps": {
+        "title": "Mobile Applications",
+        "desc": "Cross-platform mobile apps with Flutter and Supabase, from idea to App Store & Play Store."
+      },
+      "websites": {
+        "title": "Websites & E-commerce",
+        "desc": "Custom WordPress / WooCommerce sites with clean design, SEO optimization and fast loading."
+      },
+      "automationAi": {
+        "title": "Automation & AI",
+        "desc": "Workflow automation with n8n, AI agents and API integrations that eliminate manual work."
+      }
+    }
+  },
+  "explore": {
+    "label": "// explore",
+    "open": "→ open()",
+    "items": {
+      "about": {
+        "title": "about.ts",
+        "desc": "Who I am, my experience, education and certifications."
+      },
+      "skills": {
+        "title": "skills.ts",
+        "desc": "Languages, frameworks and tools I work with."
+      },
+      "services": {
+        "title": "services.ts",
+        "desc": "What I build — web apps, mobile apps, websites and automation."
+      },
+      "projects": {
+        "title": "projects.ts",
+        "desc": "Selected work across web, mobile and AI."
+      },
+      "contact": {
+        "title": "contact.ts",
+        "desc": "Let's talk about your next project."
+      }
+    }
   },
   "projects": {
     "recentWork": "// recent work",
@@ -70,6 +128,10 @@
     "dismiss": "Dismiss",
     "success": "// message sent successfully!",
     "successDesc": "\"Thanks! I'll get back to you soon.\"",
+    "directContact": "// or reach me directly",
+    "emailLabel": "Email",
+    "linkedinLabel": "LinkedIn",
+    "githubLabel": "GitHub",
     "errors": {
       "nameRequired": "// name is required",
       "emailRequired": "// email is required",

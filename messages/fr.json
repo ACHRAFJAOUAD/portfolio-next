@@ -10,6 +10,7 @@
     "home": "accueil.ts",
     "about": "apropos.ts",
     "skills": "competences.ts",
+    "services": "services.ts",
     "projects": "projets.ts",
     "contact": "contact.ts",
     "openMenu": "Ouvrir le menu",
@@ -28,7 +29,10 @@
     "education": "EST — Développement Web & Mobile",
     "getInTouch": "meContacter()",
     "viewGithub": "voirGithub()",
-    "file": "profile.json"
+    "file": "profile.json",
+    "githubAria": "GitHub",
+    "linkedinAria": "LinkedIn",
+    "emailAria": "E-mail"
   },
   "about": {
     "whoami": "// qui suis-je ?",
@@ -41,6 +45,60 @@
   },
   "skills": {
     "expertise": "// mon expertise"
+  },
+  "stats": {
+    "label": "// en chiffres",
+    "projects": "Projets",
+    "years": "Ans d'expérience",
+    "technologies": "Technologies",
+    "languages": "Langages"
+  },
+  "services": {
+    "label": "// ce que je fais",
+    "items": {
+      "webApps": {
+        "title": "Applications Web",
+        "desc": "Applications web full-stack avec React / Next.js, Node.js et PostgreSQL — évolutives, performantes et maintenables."
+      },
+      "mobileApps": {
+        "title": "Applications Mobiles",
+        "desc": "Applications mobiles cross-platform avec Flutter et Supabase, de l'idée à l'App Store et au Play Store."
+      },
+      "websites": {
+        "title": "Sites Web & E-commerce",
+        "desc": "Sites WordPress / WooCommerce personnalisés avec un design soigné, un SEO optimisé et un chargement rapide."
+      },
+      "automationAi": {
+        "title": "Automatisation & IA",
+        "desc": "Automatisation de workflows avec n8n, agents IA et intégrations d'API qui éliminent les tâches manuelles."
+      }
+    }
+  },
+  "explore": {
+    "label": "// explorer",
+    "open": "→ ouvrir()",
+    "items": {
+      "about": {
+        "title": "apropos.ts",
+        "desc": "Qui je suis, mon expérience, ma formation et mes certifications."
+      },
+      "skills": {
+        "title": "competences.ts",
+        "desc": "Langages, frameworks et outils que j'utilise."
+      },
+      "services": {
+        "title": "services.ts",
+        "desc": "Ce que je réalise — applications web, mobiles, sites et automatisation."
+      },
+      "projects": {
+        "title": "projets.ts",
+        "desc": "Une sélection de projets web, mobile et IA."
+      },
+      "contact": {
+        "title": "contact.ts",
+        "desc": "Parlons de votre prochain projet."
+      }
+    }
   },
   "projects": {
     "recentWork": "// travaux récents",
@@ -70,6 +128,10 @@
     "dismiss": "Fermer",
     "success": "// message envoyé avec succès !",
     "successDesc": "\"Merci ! Je vous répondrai bientôt.\"",
+    "directContact": "// ou contactez-moi directement",
+    "emailLabel": "E-mail",
+    "linkedinLabel": "LinkedIn",
+    "githubLabel": "GitHub",
     "errors": {
       "nameRequired": "// le nom est requis",
       "emailRequired": "// l'e-mail est requis",

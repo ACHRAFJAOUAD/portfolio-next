@@ -9,6 +9,7 @@ const navItems = [
   { key: "home", href: "/" },
   { key: "about", href: "/about" },
   { key: "skills", href: "/skills" },
+  { key: "services", href: "/services" },
   { key: "projects", href: "/projects" },
   { key: "contact", href: "/contact" },
 ] as const;
@@ -17,6 +18,7 @@ export default function Navbar() {
   const t = useTranslations("nav");
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const active = pathname === "/" ? "home" : pathname.replace(/^\//, "").split("/")[0];
 
   useEffect(() => {
     if (!open) return;
@@ -34,20 +36,20 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className="relative z-50 w-full shrink-0 border-b border-[#3c3c3c] bg-[#1e1e1e]">
+      <nav className="sticky top-0 z-50 w-full shrink-0 border-b border-[#3c3c3c] bg-[#1e1e1e]">
         <div className="flex h-12 w-full items-center justify-between px-4 sm:px-6">
           <Link href="/" className="text-[#569cd6] font-mono text-sm font-bold whitespace-nowrap">
             &gt;_ jawad.achraf
           </Link>
 
           <div className="flex items-center gap-2">
-            <div className="hidden md:flex items-center gap-4">
+            <div className="hidden md:flex items-center gap-1 lg:gap-2">
               {navItems.map((l) => (
                 <Link
                   key={l.key}
                   href={l.href}
-                  className={`px-4 py-1 font-mono text-xs border-t-2 transition-colors whitespace-nowrap ${
-                    pathname === l.href
+                  className={`px-2.5 lg:px-4 py-1 font-mono text-xs border-t-2 transition-colors whitespace-nowrap ${
+                    active === l.key
                       ? "border-[#569cd6] bg-[#252526] text-white"
                       : "border-transparent text-[#858585] hover:text-[#cccccc] hover:bg-[#2a2d2e]"
                   }`}
@@ -103,9 +105,9 @@ export default function Navbar() {
               style={{ transitionDelay: open ? `${i * 60}ms` : "0ms" }}
               className={`font-mono text-lg py-4 border-b border-[#3c3c3c] transition-all duration-300 ${
                 open ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-4 rtl:translate-x-4"
-              } ${pathname === l.href ? "text-white" : "text-[#858585] hover:text-white"}`}
+              } ${active === l.key ? "text-white" : "text-[#858585] hover:text-white"}`}
             >
-              {pathname === l.href && <span className="text-[#569cd6] me-2">→</span>}
+              {active === l.key && <span className="text-[#569cd6] me-2">→</span>}
               {t(l.key)}
             </Link>
           ))}

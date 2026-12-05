@@ -33,7 +33,7 @@ export async function POST(req: Request) {
   try {
     await resend.emails.send({
       from: "Portfolio Contact <onboarding@resend.dev>",
-      to: process.env.CONTACT_EMAIL!,
+      to: process.env.NEXT_PUBLIC_CONTACT_EMAIL!,
       subject: `New message from ${name.slice(0, 100)}`,
       html: `
         <p><strong>Name:</strong> ${escapeHtml(name)}</p>

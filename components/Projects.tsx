@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useLayoutEffect } from "react";
 import { createPortal } from "react-dom";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import type { Project, ProjectCategory } from "@/data";
 
@@ -13,6 +14,27 @@ const categoryKey: Record<ProjectCategory, string> = {
   Websites: "websites",
   "Automation & AI": "automationAi",
 };
+
+function ProjectThumb({ project }: { project: Project }) {
+  const [failed, setFailed] = useState(false);
+  const src = project.image ? `/projects/${project.image}` : `/projects/${project.id}.png`;
+
+  if (failed) return null;
+
+  return (
+    <div className="relative w-full aspect-video bg-[#1e1e1e]">
+      <Image
+        src={src}
+        alt=""
+        fill
+        unoptimized
+        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+        className="object-cover"
+        onError={() => setFailed(true)}
+      />
+    </div>
+  );
+}
 
 function ProjectLinks({ project }: { project: Project }) {
   const t = useTranslations("projects");
@@ -203,24 +225,27 @@ export default function Projects({
               {filteredProjects.map((project, i) => (
                 <div
                   key={project.id}
-                  className="bg-[#252526] border border-[#3c3c3c] rounded-lg p-5 hover:border-[#569cd6] transition-colors flex flex-col"
+                  className="bg-[#252526] border border-[#3c3c3c] rounded-lg overflow-hidden hover:border-[#569cd6] transition-colors flex flex-col"
                 >
-                  <p className="font-mono text-xs text-[#858585] mb-1">
-                    project_{String(i + 1).padStart(2, "0")}.ts
-                  </p>
-                  <h3 className="font-mono text-[#4ec9b0] font-bold mb-2">{project.title}</h3>
-                  <p className="font-mono text-xs text-[#6a9955] mb-4 flex-1">{`// ${project.description}`}</p>
-                  <div className="flex flex-wrap gap-1 mb-4">
-                    {project.tech.map((tech) => (
-                      <span
-                        key={tech}
-                        className="font-mono text-xs px-2 py-0.5 bg-[#1e1e1e] text-[#569cd6] border border-[#3c3c3c] rounded"
-                      >
-                        {tech}
-                      </span>
-                    ))}
+                  <ProjectThumb project={project} />
+                  <div className="p-5 flex flex-col flex-1">
+                    <p className="font-mono text-xs text-[#858585] mb-1">
+                      project_{String(i + 1).padStart(2, "0")}.ts
+                    </p>
+                    <h3 className="font-mono text-[#4ec9b0] font-bold mb-2">{project.title}</h3>
+                    <p className="font-mono text-xs text-[#6a9955] mb-4 flex-1">{`// ${project.description}`}</p>
+                    <div className="flex flex-wrap gap-1 mb-4">
+                      {project.tech.map((tech) => (
+                        <span
+                          key={tech}
+                          className="font-mono text-xs px-2 py-0.5 bg-[#1e1e1e] text-[#569cd6] border border-[#3c3c3c] rounded"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                    <ProjectLinks project={project} />
                   </div>
-                  <ProjectLinks project={project} />
                 </div>
               ))}
               {filteredProjects.length === 0 && (
