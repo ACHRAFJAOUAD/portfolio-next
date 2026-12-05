@@ -4,7 +4,29 @@
   },
   "meta": {
     "title": "Jawad Achraf — Software Developer",
-    "description": "Portfolio of Jawad Achraf, Software Developer"
+    "description": "Portfolio of Jawad Achraf, Software Developer",
+    "pages": {
+      "about": {
+        "title": "About",
+        "description": "Who I am — my experience, education and certifications as a software developer."
+      },
+      "skills": {
+        "title": "Skills",
+        "description": "Languages, frameworks and tools I use to build web, mobile and AI products."
+      },
+      "services": {
+        "title": "Services",
+        "description": "What I build — web apps, mobile apps, websites and automation & AI."
+      },
+      "projects": {
+        "title": "Projects",
+        "description": "Selected projects across web apps, mobile apps, websites and automation & AI."
+      },
+      "contact": {
+        "title": "Contact",
+        "description": "Get in touch with Jawad Achraf for your next project."
+      }
+    }
   },
   "nav": {
     "home": "home.ts",

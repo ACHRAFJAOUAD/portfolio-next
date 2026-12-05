@@ -4,7 +4,29 @@
   },
   "meta": {
     "title": "Jawad Achraf — Développeur logiciel",
-    "description": "Portfolio de Jawad Achraf, développeur logiciel"
+    "description": "Portfolio de Jawad Achraf, développeur logiciel",
+    "pages": {
+      "about": {
+        "title": "À propos",
+        "description": "Qui je suis — mon expérience, ma formation et mes certifications de développeur logiciel."
+      },
+      "skills": {
+        "title": "Compétences",
+        "description": "Langages, frameworks et outils que j'utilise pour créer des produits web, mobiles et IA."
+      },
+      "services": {
+        "title": "Services",
+        "description": "Ce que je réalise — applications web, mobiles, sites et automatisation & IA."
+      },
+      "projects": {
+        "title": "Projets",
+        "description": "Une sélection de projets web, mobile, sites et automatisation & IA."
+      },
+      "contact": {
+        "title": "Contact",
+        "description": "Contactez Jawad Achraf pour votre prochain projet."
+      }
+    }
   },
   "nav": {
     "home": "accueil.ts",

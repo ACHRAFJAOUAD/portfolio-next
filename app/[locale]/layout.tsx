@@ -36,7 +36,7 @@ export async function generateMetadata({
 
   return {
     metadataBase: new URL(SITE_URL),
-    title,
+    title: { default: title, template: `%s | ${profile.name}` },
     description,
     openGraph: {
       type: "website",
