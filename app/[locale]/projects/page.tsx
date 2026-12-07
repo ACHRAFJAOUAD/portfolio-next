@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Projects from "@/components/Projects";
 import { getContent } from "@/data";
+import { getProjectImagesMap } from "@/lib/project-images";
 
 export async function generateMetadata({
   params,
@@ -23,5 +24,13 @@ export default async function ProjectsPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const { category } = await searchParams;
-  return <Projects projects={getContent(locale).projects} initialCategory={category} />;
+  const projects = getContent(locale).projects;
+  const projectImages = getProjectImagesMap(projects.map((p) => p.id));
+  return (
+    <Projects
+      projects={projects}
+      initialCategory={category}
+      projectImages={projectImages}
+    />
+  );
 }

@@ -5,6 +5,9 @@ import { createPortal } from "react-dom";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import type { Project, ProjectCategory } from "@/data";
+import ImageSlider from "@/components/ImageSlider";
+import Lightbox from "@/components/Lightbox";
+import { ZoomIn } from "lucide-react";
 
 const categories: ProjectCategory[] = ["Web Apps", "Mobile Apps", "Websites", "Automation & AI"];
 
@@ -15,25 +18,68 @@ const categoryKey: Record<ProjectCategory, string> = {
   "Automation & AI": "automationAi",
 };
 
-function ProjectThumb({ project }: { project: Project }) {
+function SingleThumb({ src, alt }: { src: string; alt?: string }) {
   const [failed, setFailed] = useState(false);
-  const src = project.image ? `/projects/${project.image}` : `/projects/${project.id}.png`;
+  const [open, setOpen] = useState(false);
 
-  if (failed) return null;
+  if (failed) {
+    return (
+      <div className="relative w-full aspect-video bg-[#1e1e1e]">
+        <Image
+          src="/projects/default.svg"
+          alt=""
+          fill
+          unoptimized
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+          className="object-contain"
+        />
+      </div>
+    );
+  }
 
   return (
-    <div className="relative w-full aspect-video bg-[#1e1e1e]">
-      <Image
-        src={src}
-        alt=""
-        fill
-        unoptimized
-        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-        className="object-cover"
-        onError={() => setFailed(true)}
-      />
-    </div>
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        aria-label="Open image preview"
+        className="group relative block w-full aspect-video cursor-pointer overflow-hidden bg-[#1e1e1e] text-left"
+      >
+        <Image
+          src={src}
+          alt={alt ?? ""}
+          fill
+          unoptimized
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+          className="object-contain"
+          onError={() => setFailed(true)}
+        />
+        <span className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
+          <ZoomIn size={16} aria-hidden="true" />
+        </span>
+      </button>
+      {open && (
+        <Lightbox images={[src]} index={0} onClose={() => setOpen(false)} onIndexChange={() => {}} />
+      )}
+    </>
   );
+}
+
+function ProjectThumb({
+  project,
+  images,
+}: {
+  project: Project;
+  images: string[];
+}) {
+  if (images.length > 1) {
+    return <ImageSlider images={images} alt={project.title} />;
+  }
+  if (images.length === 1) {
+    return <SingleThumb src={images[0]} alt={project.title} />;
+  }
+  const fallback = project.image ? `/projects/${project.image}` : `/projects/${project.id}.png`;
+  return <SingleThumb src={fallback} alt={project.title} />;
 }
 
 function ProjectLinks({ project }: { project: Project }) {
@@ -154,9 +200,11 @@ function ProjectLinks({ project }: { project: Project }) {
 export default function Projects({
   projects,
   initialCategory,
+  projectImages = {},
 }: {
   projects: Project[];
   initialCategory?: string;
+  projectImages?: Record<string, string[]>;
 }) {
   const t = useTranslations("projects");
   const [selectedCategory, setSelectedCategory] = useState<ProjectCategory | null>(
@@ -227,7 +275,7 @@ export default function Projects({
                   key={project.id}
                   className="bg-[#252526] border border-[#3c3c3c] rounded-lg overflow-hidden hover:border-[#569cd6] transition-colors flex flex-col"
                 >
-                  <ProjectThumb project={project} />
+                  <ProjectThumb project={project} images={projectImages[project.id] ?? []} />
                   <div className="p-5 flex flex-col flex-1">
                     <p className="font-mono text-xs text-[#858585] mb-1">
                       project_{String(i + 1).padStart(2, "0")}.ts

@@ -112,7 +112,7 @@ const en: PortfolioContent = {
     },
     {
       id: "2",
-      title: "ScriptCam",
+      title: "AgoraCue:Teleprompter",
       description: "A Flutter teleprompter and video recording app. Users write and manage scripts in a built-in editor, then record themselves with a live teleprompter overlay scrolling their script at an adjustable speed and font size. Recordings are saved to a local library for review. Features include auth, a Pro subscription plan with billing & invoice history, and multi-language support (EN, FR, AR).",
       tech: ["Flutter", "Riverpod", "Go Router", "Camera", "Supabase", "Stripe"],
       github: "",
@@ -264,6 +264,14 @@ const en: PortfolioContent = {
       github: "",
       link: "https://lmmagencement.ma/",
       category: "Websites",
+    },
+    {
+      id: "20",
+      title: "LMM Devis",
+      description: "An internal workflow platform for LMM Agencement that manages the full lifecycle of client demands and quotes (devis). Demands flow through a pending → assigned → in_progress → responded → done pipeline with automatic routing to the right responsable. It features a Gmail-style split-pane mail interface with folders, priority badges and in-app attachment previews (image lightbox, PDF iframe), a devis builder where a responsable attaches links, notes and files then locks it read-only on send, role-based access for admins, commercials and responsables, admin user management with a searchable audit log, secure JWT sessions with key rotation, and full localization in English, French and Arabic with RTL support.",
+      tech: ["Next.js", "React", "TypeScript", "NextAuth v5", "PostgreSQL", "Sequelize ORM", "Tailwind CSS", "next-intl (EN/FR/AR)", "Supabase Storage", "Zod"],
+      github: "",
+      category: "Web Apps",
     },
   ],
 };

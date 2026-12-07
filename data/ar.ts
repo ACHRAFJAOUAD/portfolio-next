@@ -112,7 +112,7 @@ const ar: PortfolioContent = {
     },
     {
       id: "2",
-      title: "ScriptCam",
+      title: "AgoraCue:Teleprompter",
       description: "تطبيق Flutter يعمل كتلقين نصوص (Teleprompter) وتسجيل فيديو. يكتب المستخدمون نصوصهم ويديرونها في محرّر مدمج، ثم يسجّلون أنفسهم مع طبقة تلقين تمرّر النص بسرعة وحجم خط قابلين للتعديل. تُحفظ التسجيلات في مكتبة محلية. تشمل الميزات: المصادقة، وخطة اشتراك Pro مع الفواتير وسجلّ الدفع، ودعم متعدد اللغات (EN, FR, AR).",
       tech: ["Flutter", "Riverpod", "Go Router", "Camera", "Supabase", "Stripe"],
       github: "",
@@ -264,6 +264,14 @@ const ar: PortfolioContent = {
       github: "",
       link: "https://lmmagencement.ma/",
       category: "Websites",
+    },
+    {
+      id: "20",
+      title: "LMM Devis",
+      description: "منصة سير عمل داخلية لشركة LMM Agencement تدير دورة حياة طلبات العملاء وعروض الأسعار (devis) بالكامل. تنتقل الطلبات عبر مسار: قيد الانتظار ← مُعيَّن ← قيد التنفيذ ← تم الرد ← منتهٍ، مع توجيه تلقائي إلى المسؤول المناسب. تتضمّن واجهة بريد بأسلوب Gmail مقسّمة إلى ألواح مع مجلدات وشارات أولوية ومعاينات مرفقات داخل التطبيق (عرض الصور في صندوق مضيء وPDF داخل إطار)، ومحرّر عروض أسعار يُرفق فيه المسؤول روابط وملاحظات وملفات ثم يُقفل للقراءة فقط عند الإرسال، ووصولاً قائماً على الأدوار للمدراء والتجاريين والمسؤولين، وإدارة مستخدمين مع سجل تدقيق قابل للبحث، وجلسات JWT آمنة مع تدوير المفتاح، وتوطين كامل بالإنجليزية والفرنسية والعربية مع دعم RTL.",
+      tech: ["Next.js", "React", "TypeScript", "NextAuth v5", "PostgreSQL", "Sequelize ORM", "Tailwind CSS", "next-intl (EN/FR/AR)", "Supabase Storage", "Zod"],
+      github: "",
+      category: "Web Apps",
     },
   ],
 };

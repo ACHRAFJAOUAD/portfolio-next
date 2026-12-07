@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#1e1e1e"/>
+  <g font-family="Consolas, 'Courier New', monospace" fill="#858585">
+    <text x="320" y="170" text-anchor="middle" font-size="15" fill="#569cd6">// screenshot_placeholder</text>
+    <text x="320" y="198" text-anchor="middle" font-size="13" fill="#6a9955">/* preview not available yet */</text>
+  </g>
+  <g stroke="#3c3c3c" stroke-width="1" fill="none">
+    <rect x="20" y="20" width="600" height="320" rx="6"/>
+    <line x1="20" y1="52" x2="620" y2="52"/>
+  </g>
+  <g fill="#3c3c3c">
+    <circle cx="36" cy="36" r="4"/>
+    <circle cx="50" cy="36" r="4"/>
+    <circle cx="64" cy="36" r="4"/>
+  </g>
+  <g font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#4ec9b0" opacity="0.5">
+    <text x="36" y="78">01</text>
+    <text x="36" y="96">02</text>
+    <text x="36" y="114">03</text>
+    <text x="36" y="132">04</text>
+  </g>
+</svg>
