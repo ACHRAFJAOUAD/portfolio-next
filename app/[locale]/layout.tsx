@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import "../globals.css";
 import { routing } from "@/i18n/routing";
 import { profile } from "@/data";
+import { alternatesFor } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -38,6 +39,7 @@ export async function generateMetadata({
     metadataBase: new URL(SITE_URL),
     title: { default: title, template: `%s | ${profile.name}` },
     description,
+    alternates: alternatesFor(locale),
     openGraph: {
       type: "website",
       siteName: profile.name,
@@ -71,10 +73,30 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
   const messages = await getMessages();
   const dir = locale === "ar" ? "rtl" : "ltr";
+  const hero = await getTranslations({ locale, namespace: "hero" });
+
+  const personJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: profile.name,
+    url: SITE_URL,
+    jobTitle: hero("role"),
+    email: `mailto:${profile.email}`,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: hero("location"),
+      addressCountry: "MA",
+    },
+    sameAs: [profile.github, profile.linkedin],
+  };
 
   return (
     <html lang={locale} dir={dir} className={`${mono.variable} ${arabic.variable}`} data-scroll-behavior="smooth">
       <body className="bg-[#1e1e1e] text-white antialiased flex flex-col h-dvh">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
+        />
         <NextIntlClientProvider messages={messages}>
           <Navbar />
           <main className="flex-1 overflow-y-auto scroll-smooth scroll-pt-12">{children}</main>

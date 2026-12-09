@@ -22,8 +22,11 @@ export type {
   Profile,
   ExperienceItem,
   EducationItem,
+  Skill,
+  SkillLevel,
   SkillGroup,
   Project,
   ProjectLink,
   ProjectCategory,
+  CaseStudyDetails,
 } from "./types";

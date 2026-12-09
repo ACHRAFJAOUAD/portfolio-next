@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { ChevronLeft, ChevronRight, ZoomIn } from "lucide-react";
 import Lightbox from "@/components/Lightbox";
 
@@ -16,6 +16,7 @@ const AUTOPLAY_MS = 3000;
 export default function ImageSlider({ images, alt = "" }: ImageSliderProps) {
   const count = images.length;
   const locale = useLocale();
+  const t = useTranslations("a11y");
   const isRtl = locale === "ar";
   // `pos` ranges over 0..count — the extra slot is a clone of slide 0
   // used to create a seamless, always-forward loop.
@@ -90,7 +91,6 @@ export default function ImageSlider({ images, alt = "" }: ImageSliderProps) {
                 src={src}
                 alt={alt}
                 fill
-                unoptimized
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                 className="object-contain"
               />
@@ -101,7 +101,7 @@ export default function ImageSlider({ images, alt = "" }: ImageSliderProps) {
         <button
           type="button"
           onClick={() => setLightbox(pos % count)}
-          aria-label="Open image preview"
+          aria-label={t("openImage")}
           className="absolute end-2 top-2 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-black/60 text-white opacity-0 transition-opacity hover:bg-black/80 group-hover:opacity-100 focus:opacity-100 focus:outline-none focus:ring-2 focus:ring-[#569cd6]"
         >
           <ZoomIn size={16} aria-hidden="true" />
@@ -112,7 +112,7 @@ export default function ImageSlider({ images, alt = "" }: ImageSliderProps) {
             <button
               type="button"
               onClick={() => go(pos - 1)}
-              aria-label="Previous"
+              aria-label={t("previous")}
               className="absolute start-2 top-1/2 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/60 text-white opacity-0 transition-opacity hover:bg-black/80 group-hover:opacity-100 focus:opacity-100 focus:outline-none focus:ring-2 focus:ring-[#569cd6]"
             >
               {isRtl ? <ChevronRight size={18} aria-hidden="true" /> : <ChevronLeft size={18} aria-hidden="true" />}
@@ -120,7 +120,7 @@ export default function ImageSlider({ images, alt = "" }: ImageSliderProps) {
             <button
               type="button"
               onClick={() => go(pos + 1)}
-              aria-label="Next"
+              aria-label={t("next")}
               className="absolute end-2 top-1/2 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/60 text-white opacity-0 transition-opacity hover:bg-black/80 group-hover:opacity-100 focus:opacity-100 focus:outline-none focus:ring-2 focus:ring-[#569cd6]"
             >
               {isRtl ? <ChevronLeft size={18} aria-hidden="true" /> : <ChevronRight size={18} aria-hidden="true" />}
@@ -132,7 +132,7 @@ export default function ImageSlider({ images, alt = "" }: ImageSliderProps) {
                   key={i}
                   type="button"
                   onClick={() => go(i)}
-                  aria-label={`Go to slide ${i + 1}`}
+                  aria-label={t("goToSlide", { n: i + 1 })}
                   aria-current={i === pos % count}
                   className="h-1.5 cursor-pointer rounded-full bg-white/60 transition-all focus:outline-none focus:ring-1 focus:ring-[#569cd6]"
                   style={{ width: i === pos % count ? 18 : 7, backgroundColor: i === pos % count ? "#ffffff" : undefined }}
@@ -149,6 +149,7 @@ export default function ImageSlider({ images, alt = "" }: ImageSliderProps) {
           index={lightbox}
           onClose={() => setLightbox(null)}
           onIndexChange={setLightbox}
+          alt={alt}
         />
       )}
     </>

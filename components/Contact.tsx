@@ -14,6 +14,7 @@ export default function Contact() {
   const [status, setStatus] = useState<Status>("idle");
   const [submitting, setSubmitting] = useState(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const honeyRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => () => { if (timeoutRef.current) clearTimeout(timeoutRef.current); }, []);
 
@@ -28,6 +29,12 @@ export default function Contact() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    // Honeypot: real users never fill this hidden field — silently drop bots.
+    if (honeyRef.current?.value.trim()) {
+      setForm({ name: "", email: "", message: "" });
+      setStatus("success");
+      return;
+    }
     const e2 = validate();
     if (Object.keys(e2).length) { setErrors(e2); return; }
 
@@ -36,10 +43,11 @@ export default function Contact() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, company: honeyRef.current?.value ?? "" }),
       });
       if (res.ok) {
         setForm({ name: "", email: "", message: "" });
+        if (honeyRef.current) honeyRef.current.value = "";
         setErrors({});
         setStatus("success");
       } else {
@@ -104,6 +112,18 @@ export default function Contact() {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
+          {/* Honeypot: hidden from users & assistive tech; only bots fill it. */}
+          <div aria-hidden="true" className="absolute -left-[9999px] top-0 h-0 w-0 overflow-hidden">
+            <label htmlFor="company">{t("honeypot")}</label>
+            <input
+              ref={honeyRef}
+              id="company"
+              name="company"
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+            />
+          </div>
           <div className="grid gap-4 md:grid-cols-2">
             {(["name", "email"] as const).map((key) => (
               <div key={key} className="flex flex-col gap-1">

@@ -19,7 +19,12 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "invalid_json" }, { status: 400 });
   }
 
-  const { name, email, message } = (payload ?? {}) as Record<string, unknown>;
+  const { name, email, message, company } = (payload ?? {}) as Record<string, unknown>;
+
+  // Honeypot: silently accept & drop submissions that filled the hidden field.
+  if (typeof company === "string" && company.trim().length > 0) {
+    return NextResponse.json({ ok: true });
+  }
 
   const valid =
     typeof name === "string" && name.trim().length > 0 && name.length <= 100 &&

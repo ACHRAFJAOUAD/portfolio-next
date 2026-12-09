@@ -44,13 +44,20 @@
     "fr": "Français",
     "ar": "العربية"
   },
+  "a11y": {
+    "openImage": "فتح معاينة الصورة",
+    "previous": "الصورة السابقة",
+    "next": "الصورة التالية",
+    "close": "إغلاق",
+    "goToSlide": "الانتقال إلى الشريحة {n}"
+  },
   "hero": {
     "greeting": "// أهلاً بالعالم!",
     "role": "مطوّر برمجيات",
     "location": "الدار البيضاء، المغرب",
     "education": "EST — تطوير الويب وتطبيقات الجوال",
-    "getInTouch": "تواصل معي()",
-    "viewGithub": "عرض GitHub()",
+    "hireMe": "وظّفني()",
+    "downloadCv": "تحميل السيرة()",
     "file": "profile.json",
     "githubAria": "GitHub",
     "linkedinAria": "LinkedIn",
@@ -66,7 +73,15 @@
     "resumeFr": "📄 السيرة الذاتية بالفرنسية"
   },
   "skills": {
-    "expertise": "// خبراتي"
+    "expertise": "// خبراتي",
+    "legend": "// الدليل:",
+    "currentlyLearning": "// قيد التعلّم",
+    "levels": {
+      "advanced": "متقدّم",
+      "proficient": "متمكّن",
+      "intermediate": "متوسط",
+      "learning": "قيد التعلّم"
+    }
   },
   "stats": {
     "label": "// بالأرقام",
@@ -122,19 +137,40 @@
       }
     }
   },
+  "featured": {
+    "label": "// أعمال مميزة",
+    "viewAll": "← اعرضكلالمشاريع()"
+  },
   "projects": {
     "recentWork": "// أعمال حديثة",
-    "returnToCategories": "← العودة إلى الفئات()",
+    "all": "الكل",
     "viewLive": "→ عرض الموقع()",
     "viewGithub": "→ عرض على GitHub()",
+    "caseStudy": "← اقرأدراسةالحالة()",
     "noProjects": "// لا توجد مشاريع في هذه الفئة.",
-    "viewCategory": "// عرض مشاريع {category}",
     "categories": {
       "webApps": "تطبيقات الويب",
       "mobileApps": "تطبيقات الهواتف",
       "websites": "المواقع الإلكترونية",
       "automationAi": "التنفيذ التلقائي والذكاء الاصطناعي"
     }
+  },
+  "caseStudy": {
+    "label": "// دراسة حالة",
+    "back": "العودة إلى المشاريع()",
+    "overview": "نظرة عامة",
+    "problem": "المشكلة",
+    "role": "دوري",
+    "stack": "التقنيات المستخدمة ولماذا",
+    "architecture": "البنية والقرارات الأساسية",
+    "challenges": "التحديات والحلول",
+    "results": "النتائج",
+    "screenshots": "لقطات الشاشة",
+    "links": "الروابط",
+    "noScreenshots": "// لقطات الشاشة قريباً.",
+    "noLinks": "// الروابط قريباً.",
+    "visitLive": "→ زيارة الموقع()",
+    "viewCode": "→ عرض الكود()"
   },
   "contact": {
     "letsConnect": "// لنتواصل",
@@ -148,6 +184,7 @@
     "submit": "إرسال()",
     "sending": "جارٍ الإرسال()",
     "dismiss": "إغلاق",
+    "honeypot": "اترك هذا الحقل فارغاً",
     "success": "// تم إرسال الرسالة بنجاح!",
     "successDesc": "\"شكراً! سأرد عليك قريباً.\"",
     "directContact": "// أو تواصل معي مباشرة",

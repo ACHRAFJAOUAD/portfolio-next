@@ -1,11 +1,14 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Mail } from "lucide-react";
 import TypeWriter from "./TypeWriter";
+import AvailabilityBadge from "./AvailabilityBadge";
 import { profile, type PortfolioContent } from "@/data";
+import { getAvailabilityText, getResumeUrl, siteConfig } from "@/config/site";
 
 export default async function Hero({ content }: { content: PortfolioContent }) {
   const t = await getTranslations("hero");
+  const locale = await getLocale();
 
   const json = JSON.stringify(
     {
@@ -25,6 +28,9 @@ export default async function Hero({ content }: { content: PortfolioContent }) {
     <section id="hero" className="min-h-full flex items-center bg-[#1e1e1e] px-4 py-12 sm:px-8 md:px-12 lg:px-16">
       <div className="w-full max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
         <div>
+          {siteConfig.availability.available && (
+            <AvailabilityBadge text={getAvailabilityText(locale)} className="mb-4" />
+          )}
           <p className="font-mono text-[#6a9955] text-sm mb-2">{t("greeting")}</p>
           <h1 dir="ltr" className="font-mono text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-2">
             <span className="text-[#569cd6]">const</span>{" "}
@@ -45,10 +51,10 @@ export default async function Hero({ content }: { content: PortfolioContent }) {
           </p>
           <div className="flex gap-4 flex-wrap">
             <Link href="/contact" dir="ltr" className="btn font-mono text-sm bg-[#0e639c] hover:bg-[#1177bb] text-white rounded transition-colors">
-              {t("getInTouch")}
+              {t("hireMe")}
             </Link>
-            <a href={profile.github} target="_blank" rel="noopener noreferrer" dir="ltr" className="btn font-mono text-sm border border-[#3c3c3c] hover:border-[#569cd6] text-[#cccccc] hover:text-white rounded transition-colors">
-              {t("viewGithub")}
+            <a href={getResumeUrl(locale)} download dir="ltr" className="btn font-mono text-sm border border-[#3c3c3c] hover:border-[#569cd6] text-[#cccccc] hover:text-white rounded transition-colors">
+              {t("downloadCv")}
             </a>
           </div>
 

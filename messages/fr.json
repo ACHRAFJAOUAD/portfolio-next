@@ -44,13 +44,20 @@
     "fr": "Français",
     "ar": "العربية"
   },
+  "a11y": {
+    "openImage": "Ouvrir l'aperçu de l'image",
+    "previous": "Image précédente",
+    "next": "Image suivante",
+    "close": "Fermer",
+    "goToSlide": "Aller à la diapositive {n}"
+  },
   "hero": {
     "greeting": "// Bonjour, le monde !",
     "role": "Développeur logiciel",
     "location": "Casablanca, Maroc",
     "education": "EST — Développement Web & Mobile",
-    "getInTouch": "meContacter()",
-    "viewGithub": "voirGithub()",
+    "hireMe": "embaucherMoi()",
+    "downloadCv": "telechargerCV()",
     "file": "profile.json",
     "githubAria": "GitHub",
     "linkedinAria": "LinkedIn",
@@ -66,7 +73,15 @@
     "resumeFr": "📄 CV Français"
   },
   "skills": {
-    "expertise": "// mon expertise"
+    "expertise": "// mon expertise",
+    "legend": "// légende :",
+    "currentlyLearning": "// en apprentissage",
+    "levels": {
+      "advanced": "Avancé",
+      "proficient": "Maîtrisé",
+      "intermediate": "Intermédiaire",
+      "learning": "En apprentissage"
+    }
   },
   "stats": {
     "label": "// en chiffres",
@@ -122,19 +137,40 @@
       }
     }
   },
+  "featured": {
+    "label": "// projets phares",
+    "viewAll": "→ voirTousLesProjets()"
+  },
   "projects": {
     "recentWork": "// travaux récents",
-    "returnToCategories": "← retourAuxCategories()",
+    "all": "Tous",
     "viewLive": "→ voirLeSite()",
     "viewGithub": "→ voirSurGithub()",
+    "caseStudy": "→ lireLetudeDeCas()",
     "noProjects": "// Aucun projet trouvé dans cette catégorie.",
-    "viewCategory": "// voir les projets {category}",
     "categories": {
       "webApps": "Applications Web",
       "mobileApps": "Applications Mobiles",
       "websites": "Sites Web",
       "automationAi": "Automatisation & IA"
     }
+  },
+  "caseStudy": {
+    "label": "// étude de cas",
+    "back": "retourAuxProjets()",
+    "overview": "aperçu",
+    "problem": "problème",
+    "role": "mon rôle",
+    "stack": "stack technique & pourquoi",
+    "architecture": "architecture & décisions clés",
+    "challenges": "défis & solutions",
+    "results": "résultats",
+    "screenshots": "captures d'écran",
+    "links": "liens",
+    "noScreenshots": "// Captures d'écran à venir.",
+    "noLinks": "// Liens à venir.",
+    "visitLive": "→ voirLeSite()",
+    "viewCode": "→ voirLeCodeSource()"
   },
   "contact": {
     "letsConnect": "// entrons en contact",
@@ -148,6 +184,7 @@
     "submit": "envoyer()",
     "sending": "envoi()",
     "dismiss": "Fermer",
+    "honeypot": "Laissez ce champ vide",
     "success": "// message envoyé avec succès !",
     "successDesc": "\"Merci ! Je vous répondrai bientôt.\"",
     "directContact": "// ou contactez-moi directement",

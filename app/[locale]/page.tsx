@@ -1,6 +1,7 @@
 import { setRequestLocale } from "next-intl/server";
 import Hero from "@/components/Hero";
 import Stats from "@/components/Stats";
+import FeaturedProjects from "@/components/FeaturedProjects";
 import Explore from "@/components/Explore";
 import { getContent } from "@/data";
 
@@ -17,6 +18,7 @@ export default async function HomePage({
     <>
       <Hero content={content} />
       <Stats content={content} />
+      <FeaturedProjects locale={locale} />
       <Explore />
     </>
   );

@@ -1,9 +1,11 @@
 "use client";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import LanguageSwitcher from "./LanguageSwitcher";
+import AvailabilityBadge from "./AvailabilityBadge";
+import { getAvailabilityText, siteConfig } from "@/config/site";
 
 const navItems = [
   { key: "home", href: "/" },
@@ -16,6 +18,7 @@ const navItems = [
 
 export default function Navbar() {
   const t = useTranslations("nav");
+  const locale = useLocale();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const active = pathname === "/" ? "home" : pathname.replace(/^\//, "").split("/")[0];
@@ -43,6 +46,9 @@ export default function Navbar() {
           </Link>
 
           <div className="flex items-center gap-2">
+            {siteConfig.availability.available && (
+              <AvailabilityBadge text={getAvailabilityText(locale)} className="hidden xl:inline-flex" />
+            )}
             <div className="hidden md:flex items-center gap-1 lg:gap-2">
               {navItems.map((l) => (
                 <Link

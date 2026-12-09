@@ -44,13 +44,20 @@
     "fr": "Français",
     "ar": "العربية"
   },
+  "a11y": {
+    "openImage": "Open image preview",
+    "previous": "Previous image",
+    "next": "Next image",
+    "close": "Close",
+    "goToSlide": "Go to slide {n}"
+  },
   "hero": {
     "greeting": "// Hello, World!",
     "role": "Software Developer",
     "location": "Casablanca, Morocco",
     "education": "EST — Web & Mobile Dev",
-    "getInTouch": "getInTouch()",
-    "viewGithub": "viewGithub()",
+    "hireMe": "hireMe()",
+    "downloadCv": "downloadCv()",
     "file": "profile.json",
     "githubAria": "GitHub",
     "linkedinAria": "LinkedIn",
@@ -66,7 +73,15 @@
     "resumeFr": "📄 French Resume"
   },
   "skills": {
-    "expertise": "// my expertise"
+    "expertise": "// my expertise",
+    "legend": "// legend:",
+    "currentlyLearning": "// currently learning",
+    "levels": {
+      "advanced": "Advanced",
+      "proficient": "Proficient",
+      "intermediate": "Intermediate",
+      "learning": "Learning"
+    }
   },
   "stats": {
     "label": "// by the numbers",
@@ -122,19 +137,40 @@
       }
     }
   },
+  "featured": {
+    "label": "// featured work",
+    "viewAll": "→ viewAllProjects()"
+  },
   "projects": {
     "recentWork": "// recent work",
-    "returnToCategories": "← return toCategories()",
+    "all": "All",
     "viewLive": "→ viewLiveSite()",
     "viewGithub": "→ viewOnGithub()",
+    "caseStudy": "→ readCaseStudy()",
     "noProjects": "// No projects found in this category.",
-    "viewCategory": "// view {category} projects",
     "categories": {
       "webApps": "Web Apps",
       "mobileApps": "Mobile Apps",
       "websites": "Websites",
       "automationAi": "Automation & AI"
     }
+  },
+  "caseStudy": {
+    "label": "// case study",
+    "back": "backToProjects()",
+    "overview": "overview",
+    "problem": "problem",
+    "role": "my role",
+    "stack": "tech stack & why",
+    "architecture": "architecture & key decisions",
+    "challenges": "challenges & solutions",
+    "results": "results",
+    "screenshots": "screenshots",
+    "links": "links",
+    "noScreenshots": "// Screenshots coming soon.",
+    "noLinks": "// Links coming soon.",
+    "visitLive": "→ visitLiveSite()",
+    "viewCode": "→ viewSourceCode()"
   },
   "contact": {
     "letsConnect": "// let's connect",
@@ -148,6 +184,7 @@
     "submit": "submit()",
     "sending": "sending()",
     "dismiss": "Dismiss",
+    "honeypot": "Leave this field empty",
     "success": "// message sent successfully!",
     "successDesc": "\"Thanks! I'll get back to you soon.\"",
     "directContact": "// or reach me directly",

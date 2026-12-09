@@ -28,12 +28,12 @@ function yearsOfExperience(content: PortfolioContent): number {
 
 function countTechnologies(content: PortfolioContent): number {
   const all = new Set<string>();
-  content.skills.forEach((s) => s.stack.forEach((t) => all.add(t)));
+  content.skills.forEach((s) => s.stack.forEach((t) => all.add(t.name)));
   return all.size;
 }
 
 function countLanguages(content: PortfolioContent): number {
-  const group = content.skills.find((s) => s.title === "Languages");
+  const group = content.skills.find((s) => s.id === "1");
   return group ? group.stack.length : 0;
 }
 
@@ -41,9 +41,9 @@ export default async function Stats({ content }: { content: PortfolioContent }) 
   const t = await getTranslations("stats");
 
   const items = [
-    { value: `${content.projects.length}+`, label: t("projects") },
-    { value: `${yearsOfExperience(content)}+`, label: t("years") },
-    { value: `${countTechnologies(content)}+`, label: t("technologies") },
+    { value: String(content.projects.length), label: t("projects") },
+    { value: String(yearsOfExperience(content)), label: t("years") },
+    { value: String(countTechnologies(content)), label: t("technologies") },
     { value: String(countLanguages(content)), label: t("languages") },
   ];
 
