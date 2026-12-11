@@ -56,7 +56,7 @@ function CardThumb({ project, images }: { project: Project; images: string[] }) 
           className="object-contain"
           onError={() => setFailed(true)}
         />
-        <span className="absolute end-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-white opacity-0 transition-opacity group-hover/thumb:opacity-100 group-focus-within/thumb:opacity-100">
+        <span className="absolute end-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-white opacity-100 transition-opacity md:opacity-0 md:group-hover/thumb:opacity-100 md:group-focus-within/thumb:opacity-100">
           <ZoomIn size={16} aria-hidden="true" />
         </span>
       </button>

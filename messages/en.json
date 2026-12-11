@@ -49,7 +49,10 @@
     "previous": "Previous image",
     "next": "Next image",
     "close": "Close",
-    "goToSlide": "Go to slide {n}"
+    "goToSlide": "Go to slide {n}",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "resetZoom": "Reset zoom"
   },
   "hero": {
     "greeting": "// Hello, World!",

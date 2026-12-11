@@ -444,6 +444,24 @@ const en: PortfolioContent = {
         results: "Client demands and quotes now flow through a single tracked pipeline with clear ownership and a full audit trail.",
       },
     },
+    {
+      id: "21",
+      slug: "hololcall",
+      title: "HololCall",
+      category: "Web Apps",
+      description: "A multi-vendor marketplace for physical products, digital goods and services. Payments are held in escrow until delivery or completion, the platform handles disputes and takes a commission per sale, and sellers manage their own listings and orders. Built as a Turborepo monorepo with a Next.js storefront, buyer, seller and admin areas, an Express/Sequelize REST API over PostgreSQL, and full localization in English, French and Arabic with RTL.",
+      problem: "Buyers and sellers had no trusted marketplace to transact physical, digital and service orders safely, with funds protected until the order was fulfilled.",
+      solution: "A multi-vendor marketplace with escrow-protected payments, dispute handling, a per-sale commission, role-based buyer/seller/admin areas and full EN/FR/AR localization.",
+      stack: ["Next.js", "TypeScript", "Tailwind CSS", "Node.js", "Express", "REST API", "Sequelize ORM", "PostgreSQL", "Redis", "Socket.IO", "Zod", "Turborepo", "Docker", "Nginx"],
+      featured: false,
+      caseStudy: true,
+      caseStudyDetails: {
+        role: "Full-stack developer — built the marketplace from the data model up: the Next.js buyer/seller/admin front end, the Express/Sequelize REST API, the escrow and ledger logic, and the EN/FR/AR localization.",
+        architecture: "A Turborepo + pnpm monorepo with a Next.js App Router web app and an Express REST API (/api/v1), sharing types, Zod schemas and constants through a shared package. Sequelize models over PostgreSQL (48 models across 19 domains) with Redis for cache, rate limiting and queues, Socket.IO for realtime, and role-based route groups that map each audience (public, auth, buyer, seller, admin) to its own area. Every money operation runs in a database transaction and writes append-only ledger entries in integer minor units — never floats.",
+        challenges: "Modelling money safely across escrow, payouts, refunds and disputes so balances always reconcile, and keeping four audiences (buyer, seller, admin, staff) isolated while sharing one catalog.",
+        results: "A marketplace where sellers list physical, digital and service products, buyers order with funds held in escrow, and the platform releases payment on completion while handling disputes and taking a commission — all multilingual in English, French and Arabic.",
+      },
+    },
   ],
 };
 

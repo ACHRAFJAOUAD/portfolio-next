@@ -445,6 +445,24 @@ const fr: PortfolioContent = {
         results: "Les demandes et devis clients passent désormais par un pipeline unique et suivi, avec une responsabilité claire et une piste d'audit complète.",
       },
     },
+    {
+      id: "21",
+      slug: "hololcall",
+      title: "HololCall",
+      category: "Web Apps",
+      description: "Une place de marché multi-vendeurs pour produits physiques, biens numériques et services. Les paiements sont conservés en séquestre jusqu'à la livraison ou l'achèvement, la plateforme gère les litiges et prélève une commission par vente, et les vendeurs gèrent leurs propres annonces et commandes. Construite comme un monorepo Turborepo avec une vitrine Next.js, des espaces acheteur, vendeur et admin, une API REST Express/Sequelize sur PostgreSQL, et une localisation complète en anglais, français et arabe avec RTL.",
+      problem: "Acheteurs et vendeurs n'avaient aucune place de marché fiable pour échanger en toute sécurité commandes de produits physiques, numériques et de services, avec des fonds protégés jusqu'à l'exécution de la commande.",
+      solution: "Une place de marché multi-vendeurs avec paiements protégés par séquestre, gestion des litiges, commission par vente, espaces acheteur/vendeur/admin basés sur les rôles et localisation complète EN/FR/AR.",
+      stack: ["Next.js", "TypeScript", "Tailwind CSS", "Node.js", "Express", "REST API", "Sequelize ORM", "PostgreSQL", "Redis", "Socket.IO", "Zod", "Turborepo", "Docker", "Nginx"],
+      featured: false,
+      caseStudy: true,
+      caseStudyDetails: {
+        role: "Développeur full-stack — j'ai construit la place de marché depuis le modèle de données : le front Next.js acheteur/vendeur/admin, l'API REST Express/Sequelize, la logique de séquestre et de grand livre, et la localisation EN/FR/AR.",
+        architecture: "Un monorepo Turborepo + pnpm avec une application web Next.js App Router et une API REST Express (/api/v1), partageant types, schémas Zod et constantes via un package commun. Des modèles Sequelize sur PostgreSQL (48 modèles répartis sur 19 domaines) avec Redis pour le cache, la limitation de débit et les files d'attente, Socket.IO pour le temps réel, et des groupes de routes par rôle qui attribuent à chaque audience (public, auth, acheteur, vendeur, admin) son propre espace. Chaque opération monétaire s'exécute dans une transaction et écrit des écritures de grand livre en append-only en unités mineures entières — jamais de flottants.",
+        challenges: "Modéliser l'argent en toute sécurité à travers séquestre, paiements, remboursements et litiges pour que les soldes s'équilibrent toujours, et isoler quatre audiences (acheteur, vendeur, admin, staff) tout en partageant un catalogue unique.",
+        results: "Une place de marché où les vendeurs publient des produits physiques, numériques et de services, où les acheteurs commandent avec des fonds conservés en séquestre, et où la plateforme libère le paiement à l'achèvement tout en gérant les litiges et en prélevant une commission — le tout multilingue en anglais, français et arabe.",
+      },
+    },
   ],
 };
 

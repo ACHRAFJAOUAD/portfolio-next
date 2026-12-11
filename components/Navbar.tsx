@@ -47,7 +47,9 @@ export default function Navbar() {
 
           <div className="flex items-center gap-2">
             {siteConfig.availability.available && (
-              <AvailabilityBadge text={getAvailabilityText(locale)} className="hidden xl:inline-flex" />
+              <span className="hidden xl:block">
+                <AvailabilityBadge text={getAvailabilityText(locale)} />
+              </span>
             )}
             <div className="hidden md:flex items-center gap-1 lg:gap-2">
               {navItems.map((l) => (

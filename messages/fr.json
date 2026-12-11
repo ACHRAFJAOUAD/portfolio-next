@@ -49,7 +49,10 @@
     "previous": "Image précédente",
     "next": "Image suivante",
     "close": "Fermer",
-    "goToSlide": "Aller à la diapositive {n}"
+    "goToSlide": "Aller à la diapositive {n}",
+    "zoomIn": "Zoom avant",
+    "zoomOut": "Zoom arrière",
+    "resetZoom": "Réinitialiser le zoom"
   },
   "hero": {
     "greeting": "// Bonjour, le monde !",
