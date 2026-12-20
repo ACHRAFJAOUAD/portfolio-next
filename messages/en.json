@@ -151,6 +151,8 @@
     "viewGithub": "→ viewOnGithub()",
     "caseStudy": "→ readCaseStudy()",
     "noProjects": "// No projects found in this category.",
+    "showMoreSkills": "Show all skills",
+    "showLessSkills": "Show fewer skills",
     "categories": {
       "webApps": "Web Apps",
       "mobileApps": "Mobile Apps",

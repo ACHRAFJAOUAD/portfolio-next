@@ -183,6 +183,7 @@ function LiveLinks({ project }: { project: Project }) {
 
 export default function ProjectCard({ project, images = [] }: { project: Project; images?: string[] }) {
   const t = useTranslations("projects");
+  const [stackExpanded, setStackExpanded] = useState(false);
 
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-lg border border-[#3c3c3c] bg-[#252526] transition-colors hover:border-[#569cd6]">
@@ -193,7 +194,7 @@ export default function ProjectCard({ project, images = [] }: { project: Project
         <h3 className="mb-3 font-mono text-base font-bold text-[#4ec9b0]">{project.title}</h3>
 
         <div className="mb-4 flex flex-wrap gap-1">
-          {project.stack.slice(0, MAX_STACK).map((tech) => (
+          {(stackExpanded ? project.stack : project.stack.slice(0, MAX_STACK)).map((tech) => (
             <span
               key={tech}
               className="rounded border border-[#3c3c3c] bg-[#1e1e1e] px-2 py-0.5 font-mono text-xs text-[#569cd6]"
@@ -202,9 +203,15 @@ export default function ProjectCard({ project, images = [] }: { project: Project
             </span>
           ))}
           {project.stack.length > MAX_STACK && (
-            <span className="rounded border border-[#3c3c3c] bg-[#1e1e1e] px-2 py-0.5 font-mono text-xs text-[#858585]">
-              {`+${project.stack.length - MAX_STACK}`}
-            </span>
+            <button
+              type="button"
+              onClick={() => setStackExpanded((v) => !v)}
+              aria-expanded={stackExpanded}
+              aria-label={stackExpanded ? t("showLessSkills") : t("showMoreSkills")}
+              className="cursor-pointer rounded border border-[#3c3c3c] bg-[#1e1e1e] px-2 py-0.5 font-mono text-xs text-[#858585] transition-colors hover:border-[#569cd6] hover:text-[#569cd6]"
+            >
+              {stackExpanded ? "−" : `+${project.stack.length - MAX_STACK}`}
+            </button>
           )}
         </div>
 

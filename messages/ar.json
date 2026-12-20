@@ -151,6 +151,8 @@
     "viewGithub": "→ عرض على GitHub()",
     "caseStudy": "← اقرأدراسةالحالة()",
     "noProjects": "// لا توجد مشاريع في هذه الفئة.",
+    "showMoreSkills": "عرض كل المهارات",
+    "showLessSkills": "عرض مهارات أقل",
     "categories": {
       "webApps": "تطبيقات الويب",
       "mobileApps": "تطبيقات الهواتف",
